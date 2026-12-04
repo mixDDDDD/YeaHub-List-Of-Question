@@ -1,7 +1,7 @@
 import type {
   PublicQuestionsResponse,
   Question,
-} from "@/components/questionsPage/data/question";
+} from "@/pages/questionsPage/data/question";
 import { API_BASE_URL } from "./config";
 
 export type QuestionFilters = {
@@ -15,14 +15,14 @@ export type QuestionFilters = {
 export const getPublicQuestion = async (
   id: number,
   signal?: AbortSignal,
-): Promise<Question> => {
+): Promise<Question | null> => {
   const response = await fetch(
     `${API_BASE_URL}/questions/public-questions/${id}`,
     { signal },
   );
 
   if (response.status === 404) {
-    throw new Error("Вопрос не найден");
+    return null;
   }
 
   if (!response.ok) {

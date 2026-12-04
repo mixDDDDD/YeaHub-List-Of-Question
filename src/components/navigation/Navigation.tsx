@@ -4,13 +4,9 @@ import { useId, useRef, useState } from "react";
 import { Icon } from "@/components/icon/Icon";
 import { useClickOutside } from "@/hooks/useClickOutside";
 import { useKeyDown } from "@/hooks/useKeyDown";
+import { NavLink } from "react-router-dom";
 
-const links = [
-  { label: "База вопросов", href: "#questions", emphasized: true },
-  { label: "Тренажёр", href: "#trainer" },
-  { label: "Материалы", href: "#materials" },
-  { label: "Навыки (hh)", href: "#skills" },
-];
+const links = ["Тренажёр", "Материалы", "Навыки (hh)"];
 
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -19,14 +15,22 @@ export const Navigation = () => {
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useClickOutside(navigationRef, () => setIsOpen(false), isOpen);
-  useKeyDown("Escape", (event) => {
-    event.preventDefault();
-    setIsOpen(false);
-    toggleRef.current?.focus();
-  }, isOpen);
+  useKeyDown(
+    "Escape",
+    (event) => {
+      event.preventDefault();
+      setIsOpen(false);
+      toggleRef.current?.focus();
+    },
+    isOpen,
+  );
 
   return (
-    <nav ref={navigationRef} className={styles.navigation} aria-label="Основная навигация">
+    <nav
+      ref={navigationRef}
+      className={styles.navigation}
+      aria-label="Основная навигация"
+    >
       <button
         ref={toggleRef}
         type="button"
@@ -45,19 +49,23 @@ export const Navigation = () => {
           isOpen && styles["navigation__list--open"],
         )}
       >
-        {links.map(({ label, href, emphasized }) => (
-          <li key={href}>
-            <a
-              className={clsx(
+        <li>
+          <NavLink
+            to="/questions"
+            className={({ isActive }) =>
+              clsx(
                 styles["navigation__link"],
-                emphasized && styles["navigation__link--active"],
-              )}
-              href={href}
-              onClick={() => setIsOpen(false)}
-              aria-current={emphasized ? "page" : undefined}
-            >
-              {label}
-            </a>
+                isActive && styles["navigation__link--active"],
+              )
+            }
+            onClick={() => setIsOpen(false)}
+          >
+            База вопросов
+          </NavLink>
+        </li>
+        {links.map((name) => (
+          <li key={name}>
+            <span className={styles["navigation__unavailable"]}>{name}</span>
           </li>
         ))}
       </ul>
