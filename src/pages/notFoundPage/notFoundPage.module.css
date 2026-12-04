@@ -1,0 +1,10 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+  text-align: center;
+}
+.link:hover {
+  color: var(--color-primary);
+}

@@ -1,5 +1,5 @@
-import type { QuestionSkill } from "@/components/questionsPage/data/question";
-import { skillIcons } from "@/components/questionsPage/data/skillIcons";
+import type { QuestionSkill } from "@/pages/questionsPage/data/question";
+import { skillIcons } from "@/pages/questionsPage/data/skillIcons";
 import { getCatalog } from "./catalog";
 
 export const getSkills = async (

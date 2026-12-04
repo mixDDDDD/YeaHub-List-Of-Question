@@ -1,0 +1,143 @@
+.page {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 392px;
+  align-items: start;
+  gap: 24px 20px;
+  width: calc(100% - 64px);
+  max-width: 1216px;
+  margin: 40px auto;
+}
+
+.controls {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.info {
+  min-width: 0;
+}
+
+.infoToggle,
+.infoClose {
+  display: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-primary);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.backIcon {
+  transform: rotate(180deg);
+}
+
+.back:hover,
+.retry:hover {
+  text-decoration: underline;
+}
+
+.back:focus-visible,
+.retry:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.message {
+  grid-column: 1 / -1;
+  padding: 24px;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+}
+
+.retry {
+  margin-top: 12px;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    width: calc(100% - 60px);
+    margin-top: 24px;
+  }
+
+  .infoToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 36px;
+  }
+
+  .info {
+    display: none;
+  }
+
+  .infoOpen {
+    display: block;
+    position: fixed;
+    top: 63px;
+    right: 0;
+    z-index: 20;
+    width: 360px;
+    max-width: 100%;
+    max-height: calc(100dvh - 63px);
+    padding-top: 68px;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .infoClose {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .infoOpen {
+    top: 54px;
+    width: 100%;
+    max-height: calc(100dvh - 54px);
+  }
+  .page {
+    width: calc(100% - 20px);
+    gap: 16px;
+    margin: 16px auto;
+  }
+
+  .content {
+    gap: 16px;
+  }
+
+  .message {
+    border-radius: var(--radius-control);
+  }
+}
